@@ -243,6 +243,7 @@ SLACK_BOT_TOKEN が bots/<名前>.env にありません (空か欠けていま�
 
 - `scripts/start-at-logon.ps1`: `orca status` が ready になるまで（最大 15 分）待ち、同名の端末が動いていなければ `orca terminal create --worktree path:<このリポジトリ> --title slack-bridge --command "npm run start:all" --keep-open` を実行。ログは `%LOCALAPPDATA%\slack-connector\logon.log`。このリポジトリが Orca に登録されている必要があります（別のワークツリーを使うなら `-Worktree <セレクタ>`）。事前に `npm run build` を済ませてください。
 - `scripts/register-logon-task.ps1` / `unregister-logon-task.ps1`: タスク スケジューラへの登録／解除（現在のユーザー、管理者権限不要、タスク名 `slack-connector-bridge`）。
+- **orca CLI の探し方**: タスク スケジューラは PATH が縮小されていて `orca` が見つからないことがあります。`start-at-logon.ps1` は `-OrcaCli` → 環境変数 `ORCA_CLI` → PATH → ユーザー/システムの PATH（レジストリ）→ 既知のインストール先（`%LOCALAPPDATA%\Programs\orca\resources\bin` など）の順に解決し、使った実行ファイルのパスをログに残します。どこにも無ければ Orca の起動待ちをせず、ログに対処方法（`-OrcaCli` または `ORCA_CLI` にフルパスを指定）を出して終了コード 2 で終了します。ログにトークンなどの機密は出しません。
 
 登録と解除（**自動では実行しません。自分で実行してください**）:
 
