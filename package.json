@@ -1,0 +1,33 @@
+{
+  "name": "slack-connector",
+  "version": "0.1.0",
+  "description": "Slack bidirectional connector (Socket Mode bridge + MCP tools) without Orca Cloud",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/bridge.js",
+    "start:all": "node dist/supervisor.js",
+    "start:mcp": "node dist/mcp.js",
+    "dry-run": "node dist/dryrun.js",
+    "create-bot": "node dist/create-bot.js",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@slack/bolt": "^5.1.0",
+    "@slack/web-api": "^8.5.0",
+    "dotenv": "^18.0.10",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

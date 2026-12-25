@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+bots.json
+orca-chats.json
+orca-chats.*.json
+bots/*.env
