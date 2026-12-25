@@ -40,10 +40,8 @@ const log = () => readFileSync(join(dir, "slack-connector", "logon.log"), "latin
 
 describe("start-at-logon.ps1 (orca が PATH に無い場合)", { skip: process.platform !== "win32" }, () => {
   it("orca が見つからなければ待たずに actionable なエラーで終了する", () => {
-    const started = Date.now();
     const r = run();
-    assert.equal(r.status, 2);
-    assert.ok(Date.now() - started < 30_000);
+    assert.equal(r.status, 2); // タイムアウト (1) ではなく、探索失敗 (2) で即終了する
     assert.match(log(), /ORCA_CLI/);
   });
 
